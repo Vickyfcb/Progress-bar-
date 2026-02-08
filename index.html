@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Liquid Progress</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+.progress-container {
+  width: 400px;
+  height: 80px;
+  background: #e5e5e5;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.liquid {
+  height: 100%;
+  width: 0%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: linear-gradient(90deg, #ff7b00, #ffb347);
+  border-radius: 50px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 30px rgba(255,140,0,0.6);
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 200%;
+  height: 120%;
+  background: rgba(255,255,255,0.25);
+  border-radius: 40%;
+  animation: waveMove 3s infinite linear;
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.percent {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #333;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-container">
+  <div class="liquid" id="liquid">
+    <div class="wave"></div>
+  </div>
+  <div class="percent" id="percent">0%</div>
+</div>
+
+<script>
+let progress = 0;
+const liquid = document.getElementById("liquid");
+const percentText = document.getElementById("percent");
+
+function animateProgress() {
+  if (progress <= 100) {
+    liquid.style.width = progress + "%";
+    percentText.textContent = progress + "%";
+    progress++;
+    requestAnimationFrame(animateProgress);
+  }
+}
+
+animateProgress();
+</script>
+
+</body>
+</html>
